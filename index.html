@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>WENDY SHEE | Fashion and vibe lover</title>
+  <!-- Google Fonts: Playfair Display + Poppins for elegance -->
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;800&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <!-- Font Awesome 6 (free icons) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <!-- Lightbox CSS (simple lightbox) -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/lightbox2/2.11.4/css/lightbox.min.css" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(145deg, #faf5ff 0%, #f3e8ff 100%);
+      color: #2d1b3c;
+      scroll-behavior: smooth;
+      line-height: 1.5;
+    }
+
+    h1, h2, h3, .logo {
+      font-family: 'Playfair Display', serif;
+    }
+
+    /* Custom Purple Shades */
+    :root {
+      --lavender: #e9d5ff;
+      --soft-lilac: #d8b4fe;
+      --deep-purple: #6b21a5;
+      --plum: #4c1d95;
+      --glow-purple: #a855f7;
+    }
+
+    .container {
+      max-width: 1300px;
+      margin: 0 auto;
+      padding: 0 2rem;
+    }
+
+    /* Navbar */
+    .navbar {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      background: rgba(255, 245, 255, 0.85);
+      backdrop-filter: blur(15px);
+      z-index: 1000;
+      padding: 1rem 2rem;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 20px rgba(107, 33, 165, 0.08);
+    }
+    .nav-container {
+      max-width: 1300px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    .logo a {
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: var(--deep-purple);
+      text-decoration: none;
+      letter-spacing: 1px;
+    }
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+    }
+    .nav-links a {
+      text-decoration: none;
+      color: #3b1e5e;
+      font-weight: 500;
+      transition: 0.3s;
+    }
+    .nav-links a:hover {
+      color: var(--glow-purple);
+      text-shadow: 0 0 5px rgba(168,85,247,0.5);
+    }
+    .social-icons-header {
+      display: flex;
+      gap: 1.2rem;
+    }
+    .social-icons-header a, .social-footer a {
+      color: #6b21a5;
+      font-size: 1.3rem;
+      transition: all 0.2s ease;
+      display: inline-block;
+    }
+    .social-icons-header a:hover, .social-footer a:hover {
+      color: #c084fc;
+      transform: translateY(-3px) scale(1.1);
+      text-shadow: 0 0 8px #d8b4fe;
+    }
+
+    /* Hero Section */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      background: linear-gradient(135deg, rgba(230, 200, 255, 0.3), rgba(200, 170, 240, 0.2)), url('images/Untitled design_page-0001.jpg') center/cover no-repeat;
+      background-blend-mode: overlay;
+      position: relative;
+      margin-bottom: 2rem;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      top:0; left:0; width:100%; height:100%;
+      background: radial-gradient(circle, rgba(230,200,255,0.2) 0%, rgba(156, 89, 209, 0.15) 100%);
+    }
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      backdrop-filter: blur(4px);
+      background: rgba(255, 245, 255, 0.3);
+      padding: 2.5rem;
+      border-radius: 2rem;
+      border: 1px solid rgba(255,255,240,0.5);
+    }
+    .hero h1 {
+      font-size: 4rem;
+      color: #2d1b3c;
+      text-shadow: 2px 2px 12px rgba(0,0,0,0.1);
+    }
+    .hero p {
+      font-size: 1.3rem;
+      margin: 1rem 0;
+      color: #3b2a4b;
+    }
+    .btn-primary {
+      background: linear-gradient(95deg, #8b5cf6, #c084fc);
+      border: none;
+      padding: 0.9rem 2rem;
+      border-radius: 50px;
+      font-weight: 600;
+      color: white;
+      cursor: pointer;
+      transition: all 0.3s;
+      display: inline-block;
+      text-decoration: none;
+      box-shadow: 0 5px 15px rgba(139,92,246,0.3);
+    }
+    .btn-primary:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 25px rgba(139,92,246,0.5);
+      background: linear-gradient(95deg, #a78bfa, #d9a7ff);
+    }
+
+    /* Section styling */
+    section {
+      padding: 5rem 0;
+    }
+    .section-title {
+      font-size: 2.5rem;
+      margin-bottom: 2rem;
+      text-align: center;
+      position: relative;
+      display: inline-block;
+      width: 100%;
+      color: #4c1d95;
+    }
+    .section-title:after {
+      content: '';
+      display: block;
+      width: 80px;
+      height: 3px;
+      background: linear-gradient(90deg, #c084fc, #a855f7);
+      margin: 0.5rem auto 0;
+      border-radius: 3px;
+    }
+
+    /* About section */
+    .about-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 3rem;
+      align-items: center;
+      background: rgba(255, 255, 255, 0.6);
+      backdrop-filter: blur(5px);
+      border-radius: 2rem;
+      padding: 2rem;
+      box-shadow: 0 15px 35px rgba(107,33,165,0.1);
+    }
+    .about-img {
+      flex: 1;
+      text-align: center;
+    }
+    .about-img img {
+      width: 280px;
+      height: 280px;
+      object-fit: cover;
+      border-radius: 50%;
+      border: 4px solid #e9d5ff;
+      box-shadow: 0 20px 30px rgba(0,0,0,0.1);
+      transition: transform 0.4s;
+    }
+    .about-img img:hover {
+      transform: scale(1.02);
+    }
+    .about-text {
+      flex: 2;
+    }
+    .about-text p {
+      font-size: 1.1rem;
+      margin-bottom: 1rem;
+      color: #2b1a3a;
+    }
+
+    /* Gallery Grid (Fashion Outfits) */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 2rem;
+      margin-top: 2rem;
+    }
+    .gallery-item {
+      overflow: hidden;
+      border-radius: 1.5rem;
+      box-shadow: 0 12px 25px rgba(0,0,0,0.1);
+      transition: all 0.3s;
+      background: #fff;
+    }
+    .gallery-item img {
+      width: 100%;
+      height: 320px;
+      object-fit: cover;
+      transition: transform 0.6s ease;
+      display: block;
+    }
+    .gallery-item:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 20px 30px rgba(107,33,165,0.2);
+    }
+    .gallery-item:hover img {
+      transform: scale(1.05);
+    }
+
+    /* Photography Section + Lightbox */
+    .photo-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.8rem;
+    }
+    .photo-card {
+      border-radius: 1.2rem;
+      overflow: hidden;
+      cursor: pointer;
+      transition: 0.3s;
+      box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+    }
+    .photo-card img {
+      width: 100%;
+      height: 260px;
+      object-fit: cover;
+      transition: 0.4s;
+    }
+    .photo-card:hover {
+      transform: scale(1.02);
+    }
+
+    /* Contact Section */
+    .contact-container {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2rem;
+      background: rgba(255,255,245,0.6);
+      backdrop-filter: blur(4px);
+      border-radius: 2rem;
+      padding: 2rem;
+    }
+    .contact-info {
+      flex: 1;
+    }
+    .contact-form {
+      flex: 1.5;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+    .contact-form input, .contact-form textarea {
+      padding: 1rem;
+      border-radius: 2rem;
+      border: 1px solid #d8b4fe;
+      background: white;
+      font-family: 'Poppins', sans-serif;
+      outline: none;
+      transition: 0.2s;
+    }
+    .contact-form input:focus, .contact-form textarea:focus {
+      border-color: #a855f7;
+      box-shadow: 0 0 0 3px rgba(168,85,247,0.2);
+    }
+    .btn-purple {
+      background: var(--deep-purple);
+      border: none;
+      padding: 0.9rem;
+      border-radius: 50px;
+      font-weight: bold;
+      color: white;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+    .btn-purple:hover {
+      background: #9333ea;
+      transform: scale(1.02);
+      box-shadow: 0 5px 15px #c084fc;
+    }
+
+    /* Footer */
+    footer {
+      background: linear-gradient(135deg, #3b0764, #2e1065);
+      padding: 2rem 0 1rem;
+      border-radius: 2rem 2rem 0 0;
+      margin-top: 2rem;
+      color: #e9d5ff;
+    }
+    .footer-content {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+    .social-footer a {
+      color: #e9d5ff;
+      margin: 0 0.8rem;
+      font-size: 1.5rem;
+    }
+    .copyright {
+      text-align: center;
+      margin-top: 1.8rem;
+      font-size: 0.8rem;
+      opacity: 0.8;
+    }
+
+    /* Responsive */
+    @media (max-width: 850px) {
+      .nav-container {
+        flex-direction: column;
+        gap: 0.8rem;
+      }
+      .nav-links {
+        gap: 1rem;
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+      .hero h1 {
+        font-size: 2.5rem;
+      }
+      .about-grid {
+        flex-direction: column;
+        text-align: center;
+      }
+    }
+    .smooth {
+      transition: all 0.2s ease;
+    }
+  </style>
+</head>
+<body>
+
+<!-- Navigation Bar -->
+<nav class="navbar">
+  <div class="nav-container">
+    <div class="logo"><a href="#">WENDY SHEE</a></div>
+    <ul class="nav-links">
+      <li><a href="#home">Home</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#fashion">Outfits</a></li>
+      <li><a href="#photography">Face Beep</a></li>
+      <li><a href="#contact">Connect</a></li>
+    </ul>
+    <div class="social-icons-header">
+      <a href="https://instagram.com" target="_blank"><i class="fab fa-instagram"></i></a>
+      <a href="https://about-gwen.my.canva.site/wendy" target="_blank"><i class="fas fa-palette"></i></a>
+    </div>
+  </div>
+</nav>
+
+<!-- Hero Section -->
+<section id="home" class="hero">
+  <div class="container hero-content">
+    <h1>WENDY SHEE</h1>
+    <p>Fashion | Lifestyle |  Aesthetic Vibes</p>
+    <a href="#fashion" class="btn-primary">✨ View My Portfolio ✨</a>
+  </div>
+</section>
+
+<div class="container">
+  <!-- About Me Section -->
+  <section id="about">
+    <h2 class="section-title">About Me</h2>
+    <div class="about-grid">
+      <div class="about-img">
+        <img src="images/WhatsApp Image 2026-05-13 at 1.37.38 PM.jpeg" alt="Wendy profile - fashion mama">
+      </div>
+      <div class="about-text">
+        <p>🌸 Hi, I'm Wendy — a chilled bitch with a deep passion for fashion storytelling and aesthetic vibe. I believe everyday style is an art, I love mixing soft neutrals with bold purple accents, thrifting vintage pieces, and capturing real, candid moments.</p>
+        <p>💜 My mission is to inspire women to express themselves through clothing and to find joy in the little things. When I'm not styling outfits, I'm crotching, shopping, and spending precious time with myself. Let's wander into this beautiful creative journey together!</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Fashion Outfits Gallery (grid with hover animations) -->
+  <section id="fashion">
+    <h2 class="section-title">Fashion Outfits</h2>
+    <div class="gallery-grid">
+      <div class="gallery-item"><img src="images/WhatsApp Image 2026-05-14 at 11.03.31 AM.jpeg" alt="simple chill outfit"></div>
+      <div class="gallery-item"><img src="images/WhatsApp Image 2026-05-13 at 1.19.52 PM.jpeg" alt="All black outfit"></div>
+      <div class="gallery-item"><img src="images/WhatsApp Image 2026-05-13 at 1.19.20 PM.jpeg" alt="Work day outfit"></div>
+      <div class="gallery-item"><img src="images/WhatsApp Image 2026-05-13 at 1.20.15 PM.jpeg" alt="corprate Baddie outfit"></div>
+      <div class="gallery-item"><img src="images/WhatsApp Image 2026-05-13 at 1.35.13 PM.jpeg" alt="cozy schoolstyle"></div>
+      <div class="gallery-item"><img src="images/WhatsApp Image 2026-05-13 at 1.35.39 PM.jpeg" alt="Cardigan fashion"></div>
+      <div class="gallery-item"><img src="images/WhatsApp Image 2026-05-13 at 1.36.12 PM.jpeg" alt="Baseball fashion"></div>
+      <div class="gallery-item"><img src="images/WhatsApp Image 2026-05-13 at 1.23.49 PM.jpeg" alt="Cardigan fashion"></div>
+    </div>
+  </section>
+
+  <!-- Photography Section with lightbox effect -->
+  <section id="photography">
+    <h2 class="section-title">Face Beep</h2>
+    <div class="photo-grid">
+      <a href="images/assets/photoshoot.jpeg" data-lightbox="photography" data-title="Soft sunset glow">
+        <div class="photo-card"><img src="images/assets/photoshoot.jpeg" alt="aesthetic photography"></div>
+      </a>
+      <a href="images/assets/Mop hair.jpeg" data-lightbox="photography" data-title="Mop hair and moody vibes">
+        <div class="photo-card"><img src="images/assets/Mop hair.jpeg" alt="floral aesthetic"></div>
+      </a>
+      <a href="images/assets/Sun kissed.jpeg" data-lightbox="photography" data-title=" cozy moments">
+        <div class="photo-card"><img src="images/assets/Sun kissed.jpeg" alt="lifestyle "></div>
+      </a>
+      <a href="images/assets/Wall.jpeg" data-lightbox="photography" data-title="Mirror lover">
+        <div class="photo-card"><img src="images/assets/Wall.jpeg" alt="urban style"></div>
+      </a>
+      <a href="images/assets/Forehead.jpeg" data-lightbox="photography" data-title="Forehead">
+        <div class="photo-card"><img src="images/assets/Forehead.jpeg" alt="Forehead"></div>
+      </a>
+      <a href="images/assets/Shade.jpeg" data-lightbox="photography" data-title="Forehead">
+        <div class="photo-card"><img src="images/assets/Shade.jpeg" alt="Forehead"></div>
+      </a>
+    </div>
+  </section>
+
+  <!-- Contact Section with "Let's Connect" -->
+  <section id="contact">
+    <h2 class="section-title">Let's Connect</h2>
+    <div class="contact-container">
+      <div class="contact-info">
+        <p><i class="fas fa-heart" style="color:#a855f7;"></i> I'd love to hear from you — whether for brand collaborations, photography inquiries, or just a creative chat.</p>
+        <p style="margin-top: 1.2rem;"><i class="fab fa-whatsapp"></i> +254 734 370 658</p>
+        <p><i class="fas fa-map-marker-alt"></i> Nakuru / Kenya— global soul</p>
+        <div class="social-icons-header" style="margin-top: 1.5rem; gap: 1rem;">
+          <a href="https://instagram.com" target="_blank"><i class="fab fa-instagram fa-2x"></i></a>
+          <a href="https://about-gwen.my.canva.site/wendy" target="_blank"><i class="fas fa-palette fa-2x"></i></a>
+        </div>
+      </div>
+      <form class="contact-form" id="contactForm">
+        <input type="text" placeholder="Your Name" required>
+        <input type="email" placeholder="Email Address" required>
+        <textarea rows="4" placeholder="Your Message..." required></textarea>
+        <button type="submit" class="btn-purple">Send Message <i class="fab fa-whatsapp"></i></button>
+        <span id="formMessage" style="font-size: 0.8rem;"></span>
+      </form>
+    </div>
+  </section>
+</div>
+
+<!-- Footer -->
+<footer>
+  <div class="container">
+    <div class="footer-content">
+      <div class="logo" style="color: #f0e6ff;">Wendy Shee ✨</div>
+      <div class="social-footer">
+        <a href="https://instagram.com" target="_blank"><i class="fab fa-instagram"></i></a>
+        <a href="https://about-gwen.my.canva.site/wendy" target="_blank"><i class="fas fa-palette"></i></a>
+      </div>
+    </div>
+    <div class="copyright">
+      <p>© 2025 Wendy Shee — Life lover. All rights reserved. | Designed with 💜 and lavender vibes</p>
+    </div>
+  </div>
+</footer>
+
+<!-- Lightbox JS + Custom Smooth Scroll & Form handling -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/lightbox2/2.11.4/js/lightbox-plus-jquery.min.js"></script>
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    // Smooth scrolling for anchor links
+    document.querySelectorAll('.nav-links a, .btn-primary, .logo a').forEach(anchor => {
+      anchor.addEventListener('click', function(e) {
+        const targetId = this.getAttribute('href');
+        if(targetId && targetId.startsWith('#')) {
+          e.preventDefault();
+          const targetElement = document.querySelector(targetId);
+          if(targetElement) {
+            targetElement.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }
+        }
+      });
+    });
+    
+    // Make sure 'View My Portfolio' button scrolls to fashion section
+    const portfolioBtn = document.querySelector('.btn-primary');
+    if(portfolioBtn) {
+      portfolioBtn.addEventListener('click', (e) => {
+        e.preventDefault();
+        document.querySelector('#fashion').scrollIntoView({ behavior: 'smooth' });
+      });
+    }
+
+    // 💬 WHATSAPP FORM REDIRECT
+    const form = document.getElementById('contactForm');
+    const formMsg = document.getElementById('formMessage');
+    
+    form.addEventListener('submit', function(e) {
+      e.preventDefault();
+      
+      try {
+        const name = form.querySelector('input[type="text"]').value.trim();
+        const email = form.querySelector('input[type="email"]').value.trim();
+        const message = form.querySelector('textarea').value.trim();
+        
+        // Build WhatsApp message
+        const waMessage = `Hello Wendy,\n\nI'd like to connect!\n\nName: ${name}\nEmail: ${email}\n\nMessage:\n${message}\n\n---\nSent from Wendy Shee Portfolio Website`;
+        
+        // Format number for WhatsApp API (Kenya: +254, removed leading 0)
+        const phoneNumber = '254734370658';
+        const waUrl = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(waMessage)}`;
+        
+        // Open WhatsApp (works on mobile & desktop)
+        window.location.href = waUrl;
+        
+        // Show confirmation + fallback
+        formMsg.style.color = '#6b21a5';
+        formMsg.innerHTML = `✨ Opening WhatsApp... <a href="${waUrl}" target="_blank" style="color:#8b5cf6;text-decoration:underline;">Click here if it doesn't open</a>. ✨`;
+        form.reset();
+        
+      } catch (err) {
+        console.error('WhatsApp redirect error:', err);
+        formMsg.style.color = '#dc2626';
+        formMsg.innerHTML = '⚠️ Failed to open WhatsApp. Message directly: <a href="https://wa.me/254734370658" target="_blank" style="color:#8b5cf6;">WhatsApp Link</a>';
+      }
+    });
+
+    // Add extra glow to icons
+    const allIcons = document.querySelectorAll('.social-icons-header a, .social-footer a');
+    allIcons.forEach(icon => {
+      icon.addEventListener('mouseenter', () => {
+        icon.style.filter = 'drop-shadow(0 0 6px #c084fc)';
+      });
+      icon.addEventListener('mouseleave', () => {
+        icon.style.filter = 'none';
+      });
+    });
+
+    // Navbar scroll effect
+    window.addEventListener('scroll', () => {
+      const nav = document.querySelector('.navbar');
+      if(window.scrollY > 50) {
+        nav.style.background = 'rgba(245, 235, 250, 0.95)';
+        nav.style.boxShadow = '0 4px 15px rgba(107,33,165,0.15)';
+      } else {
+        nav.style.background = 'rgba(255, 245, 255, 0.85)';
+      }
+    });
+  });
+</script>
+</body>
+</html>
